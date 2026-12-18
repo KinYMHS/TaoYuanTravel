@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="跟著第61屆金鐘獎7部獲獎作品，走訪桃園12個取景地，查看景點特色並規劃自己的踩點行程。">
+  <link rel="icon" href="data:,">
+  <title>金鐘場景小旅行</title>
+  <style>
+    :root{
+      --bg:#eef3ec;
+      --bg-2:#e2ebdd;
+      --surface:#fbfdf8;
+      --surface-2:#f2f6ee;
+      --ink:#17332e;
+      --muted:#5d7169;
+      --line:#cbd8c6;
+      --teal:#0d5c50;
+      --teal-2:#0a463d;
+      --gold:#c98a16;
+      --gold-soft:#f6dfae;
+      --brick:#b45a3c;
+      --sky:#b9d6d2;
+      --danger:#9c3d2e;
+      --shadow:0 18px 45px rgba(23,51,46,.13);
+      --radius:22px;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#10201c;
+        --bg-2:#162b25;
+        --surface:#1a2f29;
+        --surface-2:#213a32;
+        --ink:#eef6ee;
+        --muted:#b7c8bc;
+        --line:#385247;
+        --teal:#7fd1bd;
+        --teal-2:#a7e3d3;
+        --gold:#f0bd55;
+        --gold-soft:#5a451d;
+        --brick:#e08a6d;
+        --sky:#315d5c;
+        --danger:#ffb09d;
+        --shadow:0 18px 45px rgba(0,0,0,.28);
+      }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at 8% 0%, color-mix(in srgb, var(--gold-soft) 55%, transparent), transparent 34rem),
+        linear-gradient(180deg,var(--bg),var(--bg-2));
+      color:var(--ink);
+      font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      line-height:1.65;
+      padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    }
+    a{color:var(--teal);text-underline-offset:3px}
+    button,input,select,textarea{font:inherit}
+    button,select,input{min-height:42px}
+    button{cursor:pointer}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+      outline:3px solid color-mix(in srgb,var(--gold) 75%, white);
+      outline-offset:2px;
+    }
+    .wrap{width:min(1240px,calc(100% - 32px));margin:0 auto}
+    .hero{padding:34px 0 24px}
+    .hero-card{
+      position:relative;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:32px;
+      background:linear-gradient(135deg,var(--surface) 0%,var(--surface-2) 58%,color-mix(in srgb,var(--sky) 45%,var(--surface)) 100%);
+      box-shadow:var(--shadow);
+      display:grid;
+      grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);
+      min-height:430px;
+    }
+    .hero-copy{padding:clamp(28px,5vw,58px);align-self:center;position:relative;z-index:2}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:9px;
+      color:var(--teal);font-weight:800;letter-spacing:.12em;font-size:.86rem;
+    }
+    .eyebrow::before{content:"";width:34px;height:2px;background:var(--gold);border-radius:99px}
+    h1,h2,h3{font-family:"Songti TC","PMingLiU","Noto Serif TC",serif;line-height:1.2;margin:0}
+    h1{font-size:clamp(2.7rem,6vw,4.5rem);letter-spacing:.02em;margin:14px 0 16px;white-space:nowrap}
+    .lead{font-size:clamp(1.02rem,2vw,1.22rem);color:var(--muted);max-width:38em;margin:0}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn{
+      border:1px solid transparent;border-radius:999px;padding:10px 18px;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      font-weight:800;text-decoration:none;transition:transform .18s ease,background .18s ease,border-color .18s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--teal);color:#fff}
+    @media (prefers-color-scheme:dark){.btn-primary{color:#0d211c}}
+    .btn-ghost{background:transparent;color:var(--teal);border-color:var(--line)}
+    .stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .stat{
+      min-width:104px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;
+      background:color-mix(in srgb,var(--surface) 82%,transparent);
+    }
+    .stat strong{display:block;font-size:1.65rem;line-height:1;color:var(--teal)}
+    .stat span{font-size:.9rem;color:var(--muted)}
+    .hero-art{min-height:430px;position:relative}
+    .hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+    .film-strip{
+      height:18px;margin:18px 0 0;border-radius:99px;opacity:.75;
+      background:
+        radial-gradient(circle at 10px 50%,var(--bg) 0 4px,transparent 4.5px) 0 0/28px 18px repeat-x,
+        linear-gradient(90deg,var(--teal-2),var(--teal),var(--gold));
+    }
+    .layout{
+      display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:26px;align-items:start;
+      padding:18px 0 44px;
+    }
+    .panel{
+      background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+      box-shadow:0 10px 30px rgba(23,51,46,.08);
+    }
+    .toolbar{padding:20px;margin-bottom:20px}
+    .toolbar h2,.planner h2{font-size:1.65rem}
+    .toolbar p{color:var(--muted);margin:6px 0 0}
+    .filters{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:12px;margin-top:18px}
+    label{font-weight:800;font-size:.92rem}
+    label span{display:block;margin-bottom:5px}
+    input,select,textarea{
+      width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);
+      color:var(--ink);padding:9px 11px;
+    }
+    textarea{min-height:42px;resize:vertical}
+    .theme-tabs{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+    .chip{
+      border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+      border-radius:999px;padding:8px 14px;font-weight:800;min-height:40px;
+    }
+    .chip[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+    @media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#0d211c}}
+    .result-line{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:4px 2px 14px;color:var(--muted)}
+    .result-line strong{color:var(--ink)}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .card{
+      overflow:hidden;display:flex;flex-direction:column;background:var(--surface);
+      border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 28px rgba(23,51,46,.08);
+    }
+    .card-visual{height:150px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+    .card-visual svg{width:100%;height:100%;display:block}
+    .district-badge{
+      position:absolute;top:14px;left:14px;background:color-mix(in srgb,var(--surface) 92%,transparent);
+      border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-weight:900;font-size:.88rem;
+    }
+    .theme-badge{
+      position:absolute;right:14px;bottom:12px;background:rgba(13,70,61,.88);color:#fff;
+      border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:800;
+    }
+    .card-body{padding:20px;display:flex;flex-direction:column;gap:13px;flex:1}
+    .card h3{font-size:1.45rem}
+    .feature{margin:0;color:var(--muted)}
+    .works{display:flex;flex-wrap:wrap;gap:7px}
+    .work-chip{
+      border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));
+      background:color-mix(in srgb,var(--gold-soft) 42%,var(--surface));
+      color:var(--ink);border-radius:999px;padding:5px 10px;min-height:36px;font-weight:800;font-size:.9rem;
+    }
+    .meta{display:grid;gap:8px;margin:0}
+    .meta div{display:grid;grid-template-columns:74px 1fr;gap:10px}
+    .meta dt{font-weight:900;color:var(--teal)}
+    .meta dd{margin:0;color:var(--muted);overflow-wrap:anywhere}
+    .detail{
+      border-top:1px dashed var(--line);padding-top:13px;color:var(--muted);
+      display:none;
+    }
+    .detail.open{display:block}
+    .detail p{margin:0 0 10px}
+    .detail ul{margin:6px 0 10px;padding-left:1.25em}
+    .source-list{display:flex;flex-wrap:wrap;gap:8px 14px}
+    .source-list a{display:inline-flex;align-items:center;min-height:32px;font-weight:800}
+    .card-actions{display:flex;gap:10px;margin-top:auto;padding-top:4px}
+    .card-actions .btn{flex:1;padding-inline:12px}
+    .btn-add{background:var(--gold);color:#2d2105;border-color:transparent}
+    .btn-add.added{background:var(--surface-2);color:var(--teal);border-color:var(--line)}
+    .empty{padding:38px 22px;text-align:center;color:var(--muted)}
+    .works-index{padding:22px;margin-top:22px}
+    .works-index h2{font-size:1.65rem;margin-bottom:6px}
+    .works-index>p{color:var(--muted);margin:0 0 16px}
+    .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .work-item{
+      text-align:left;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+      border-radius:16px;padding:14px 16px;min-height:72px;
+    }
+    .work-item strong{display:block;font-family:"Songti TC","PMingLiU",serif;font-size:1.08rem}
+    .work-item span{color:var(--muted);font-size:.92rem}
+    .planner{position:sticky;top:18px;padding:22px;max-height:calc(100vh - 36px);overflow:auto}
+    .planner-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+    .planner-head p{color:var(--muted);margin:6px 0 0}
+    .count-pill{
+      flex:0 0 auto;background:var(--gold-soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));
+      border-radius:999px;padding:5px 11px;font-weight:900;
+    }
+    .plan-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+    .plan-controls .wide{grid-column:1/-1}
+    .hint{font-size:.9rem;color:var(--muted);margin:-4px 0 16px}
+    .combo-box{border:1px dashed var(--line);border-radius:16px;padding:14px;background:var(--surface-2);margin-bottom:18px}
+    .combo-box h3{font-size:1.08rem;margin-bottom:5px}
+    .combo-box p{margin:0 0 11px;color:var(--muted);font-size:.92rem}
+    .combo-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .combo-actions button{
+      border:1px solid var(--line);background:var(--surface);color:var(--teal);
+      border-radius:999px;padding:7px 12px;font-weight:900;min-height:40px;
+    }
+    .itinerary{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+    .stop{
+      position:relative;border:1px solid var(--line);border-radius:18px;padding:15px;
+      background:linear-gradient(180deg,var(--surface),var(--surface-2));
+    }
+    .stop-top{display:flex;gap:11px;align-items:flex-start}
+    .stop-no{
+      width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;
+      background:var(--teal);color:#fff;font-weight:900;
+    }
+    @media (prefers-color-scheme:dark){.stop-no{color:#0d211c}}
+    .stop h3{font-size:1.12rem;font-family:inherit;font-weight:900;line-height:1.35}
+    .stop-time{color:var(--teal);font-weight:900}
+    .stop-address{color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+    .stop-grid{display:grid;grid-template-columns:118px 1fr;gap:10px;margin-top:12px}
+    .stop-grid label span{font-size:.84rem}
+    .stop-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+    .tool-btn{
+      border:1px solid var(--line);background:var(--surface);color:var(--ink);
+      border-radius:999px;padding:6px 11px;min-height:38px;font-weight:800;font-size:.9rem;
+    }
+    .tool-btn:disabled{opacity:.42;cursor:not-allowed}
+    .tool-btn.danger{color:var(--danger)}
+    .warning{
+      margin-top:11px;border-radius:12px;padding:9px 11px;font-size:.92rem;
+      background:color-mix(in srgb,var(--gold-soft) 55%,var(--surface));
+      border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));
+    }
+    .plan-empty{
+      border:1px dashed var(--line);border-radius:18px;padding:24px 18px;text-align:center;color:var(--muted);
+      background:var(--surface-2);
+    }
+    .summary{
+      margin-top:16px;border-top:1px solid var(--line);padding-top:15px;
+      display:grid;gap:5px;color:var(--muted);
+    }
+    .summary strong{color:var(--ink)}
+    .export-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+    .export-actions .wide{grid-column:1/-1}
+    .status{min-height:1.65em;margin:10px 0 0;color:var(--teal);font-weight:800}
+    .notice{padding:22px;margin:0 0 44px}
+    .notice h2{font-size:1.45rem;margin-bottom:8px}
+    .notice p,.notice li{color:var(--muted)}
+    .notice ul{margin:8px 0;padding-left:1.3em}
+    footer{padding:0 0 42px;color:var(--muted);font-size:.94rem}
+    .mobile-plan-link{display:none}
+    @media (max-width:980px){
+      .hero-card{grid-template-columns:1fr}
+      .hero-art{min-height:300px;order:-1}
+      .layout{grid-template-columns:1fr}
+      .planner{position:static;max-height:none;overflow:visible}
+      .filters{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:680px){
+      .wrap{width:min(100% - 22px,1240px)}
+      .hero{padding-top:16px}
+      .hero-card{border-radius:24px}
+      .hero-art{min-height:240px}
+      .hero-copy{padding:26px 22px 30px}
+      h1{font-size:clamp(2rem,10.5vw,2.65rem)}
+      .stats{display:grid;grid-template-columns:repeat(3,1fr)}
+      .stat{min-width:0;padding:10px}
+      .stat strong{font-size:1.35rem}
+      .filters,.cards,.work-grid{grid-template-columns:1fr}
+      .toolbar,.planner,.works-index,.notice{padding:18px}
+      .card-actions{flex-direction:column}
+      .plan-controls{grid-template-columns:1fr 1fr}
+      .stop-grid{grid-template-columns:1fr}
+      .mobile-plan-link{
+        display:flex;position:fixed;left:14px;right:14px;z-index:20;
+        bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        justify-content:center;align-items:center;min-height:52px;border-radius:999px;
+        background:var(--teal);color:#fff;text-decoration:none;font-weight:900;
+        box-shadow:0 14px 34px rgba(0,0,0,.24);
+      }
+      @media (prefers-color-scheme:dark){.mobile-plan-link{color:#0d211c}}
+      body{padding-bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important;animation:none!important}
+    }
+    @media print{
+      body{background:#fff;color:#111;padding:0}
+      .hero-actions,.toolbar,.cards,.works-index,.mobile-plan-link,.export-actions,.combo-box,.stop-tools,.film-strip{display:none!important}
+      .hero-card,.panel{box-shadow:none}
+      .layout{display:block}
+      .planner{position:static;max-height:none;overflow:visible}
+    }
+  </style>
+</head>
+<body>
+  <header class="hero wrap">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <div class="eyebrow">第61屆金鐘獎・桃園取景地</div>
+        <h1>金鐘場景小旅行</h1>
+        <p class="lead">跟著 7 部獲獎作品，走進眷村巷弄、隧道光影、綠意公園與城市街景。先看每個景點的特色，再把喜歡的場景排成自己的桃園小旅行。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#spots">開始挑景點</a>
+          <a class="btn btn-ghost" href="#planner">查看我的行程</a>
+        </div>
+        <div class="stats" aria-label="資料概覽">
+          <div class="stat"><strong>7</strong><span>部獲獎作品</span></div>
+          <div class="stat"><strong>14</strong><span>項金鐘獎項</span></div>
+          <div class="stat"><strong>12</strong><span>個桃園場景</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 720 520" preserveAspectRatio="xMidYMid slice" role="img">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b9d6d2"/><stop offset=".62" stop-color="#e7efd9"/><stop offset="1" stop-color="#f6dfae"/>
+            </linearGradient>
+            <linearGradient id="road" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#315f57"/><stop offset="1" stop-color="#17332e"/>
+            </linearGradient>
+          </defs>
+          <rect width="720" height="520" fill="url(#sky)"/>
+          <circle cx="505" cy="105" r="58" fill="#e9b84f"/>
+          <circle cx="505" cy="105" r="82" fill="none" stroke="#c98a16" stroke-width="3" stroke-dasharray="4 10"/>
+          <path d="M0 250 L150 130 L285 245 L405 145 L560 260 L720 170 L720 520 L0 520Z" fill="#7fa58b"/>
+          <path d="M0 330 L170 235 L330 340 L500 245 L720 350 L720 520 L0 520Z" fill="#477765"/>
+          <path d="M55 520 C210 420 300 405 390 345 C485 282 560 300 720 235 L720 520Z" fill="url(#road)"/>
+          <path d="M90 512 C235 425 318 408 405 350 C490 294 565 305 700 250" fill="none" stroke="#f6dfae" stroke-width="7" stroke-dasharray="28 22" stroke-linecap="round"/>
+          <g transform="translate(82 0)">
+            <rect x="72" y="318" width="150" height="92" rx="6" fill="#f3e4c8"/>
+            <path d="M52 322 L147 262 L242 322Z" fill="#8c4a35"/>
+            <rect x="96" y="348" width="34" height="62" fill="#6d3b2c"/>
+            <rect x="158" y="344" width="42" height="34" fill="#315f57"/>
+            <path d="M82 410 H222" stroke="#b45a3c" stroke-width="8"/>
+          </g>
+          <g>
+            <path d="M430 392 a78 78 0 0 1 156 0Z" fill="#274b43"/>
+            <path d="M462 392 a46 46 0 0 1 92 0Z" fill="#10201c"/>
+            <path d="M486 392 a22 22 0 0 1 44 0Z" fill="#f6dfae"/>
+          </g>
+          <g fill="#1f5c4c">
+            <path d="M300 390 l34-92 34 92Z"/><path d="M330 405 l28-76 28 76Z"/>
+            <rect x="330" y="388" width="9" height="42" fill="#6d4a32"/><rect x="354" y="402" width="8" height="34" fill="#6d4a32"/>
+          </g>
+          <g transform="translate(461 54)">
+            <path d="M27 0 h34 l8 24 h-50Z" fill="#8a5a10"/>
+            <path d="M12 28 h64 l12 58 a12 12 0 0 1-12 15 H12 a12 12 0 0 1-12-15Z" fill="#d99a22"/>
+            <circle cx="44" cy="112" r="12" fill="#8a5a10"/>
+            <path d="M22 48 q22 14 44 0" fill="none" stroke="#fff3cf" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g fill="#17332e" opacity=".82">
+            <rect x="0" y="0" width="720" height="28"/><rect x="0" y="492" width="720" height="28"/>
+          </g>
+          <g fill="#eef3ec">
+            <rect x="24" y="8" width="34" height="12" rx="3"/><rect x="92" y="8" width="34" height="12" rx="3"/><rect x="160" y="8" width="34" height="12" rx="3"/><rect x="228" y="8" width="34" height="12" rx="3"/><rect x="296" y="8" width="34" height="12" rx="3"/><rect x="364" y="8" width="34" height="12" rx="3"/><rect x="432" y="8" width="34" height="12" rx="3"/><rect x="500" y="8" width="34" height="12" rx="3"/><rect x="568" y="8" width="34" height="12" rx="3"/><rect x="636" y="8" width="34" height="12" rx="3"/>
+            <rect x="24" y="500" width="34" height="12" rx="3"/><rect x="92" y="500" width="34" height="12" rx="3"/><rect x="160" y="500" width="34" height="12" rx="3"/><rect x="228" y="500" width="34" height="12" rx="3"/><rect x="296" y="500" width="34" height="12" rx="3"/><rect x="364" y="500" width="34" height="12" rx="3"/><rect x="432" y="500" width="34" height="12" rx="3"/><rect x="500" y="500" width="34" height="12" rx="3"/><rect x="568" y="500" width="34" height="12" rx="3"/><rect x="636" y="500" width="34" height="12" rx="3"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="film-strip" aria-hidden="true"></div>
+  </header>
+
+  <main class="wrap layout">
+    <section id="spots" aria-labelledby="spots-title">
+      <div class="panel toolbar">
+        <h2 id="spots-title">挑選想去的場景</h2>
+        <p>依主題、行政區、作品或關鍵字篩選。點「詳細與來源」可看作品獎項、參觀提醒與地址查證來源。</p>
+        <div class="theme-tabs" id="themeTabs" aria-label="依主題篩選"></div>
+        <div class="filters">
+          <label><span>關鍵字</span><input id="searchInput" type="search" placeholder="例如：眷村、隧道、楊梅"></label>
+          <label><span>行政區</span><select id="districtSelect"></select></label>
+          <label><span>相關作品</span><select id="workSelect"></select></label>
+          <label><span>排序</span>
+            <select id="sortSelect">
+              <option value="source">依資料順序</option>
+              <option value="district">依行政區</option>
+              <option value="name">依景點名稱</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="result-line" aria-live="polite">
+        <span id="resultText"></span>
+        <button class="tool-btn" id="resetFilters" type="button">清除篩選</button>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div class="panel empty" id="emptyState" hidden>
+        <h3>找不到符合的景點</h3>
+        <p>換個關鍵字，或清除篩選後再看看。</p>
+      </div>
+
+      <section class="panel works-index" aria-labelledby="works-title">
+        <h2 id="works-title">七部作品索引</h2>
+        <p>點任一作品，景點列表會只顯示它在桃園的取景地。</p>
+        <div class="work-grid" id="workGrid"></div>
+      </section>
+    </section>
+
+    <aside class="panel planner" id="planner" aria-labelledby="planner-title">
+      <div class="planner-head">
+        <div>
+          <h2 id="planner-title">我的行程</h2>
+          <p>加入景點後，調整順序、停留時間與交通緩衝，時間表會自動更新。</p>
+        </div>
+        <span class="count-pill" id="planCount">0 站</span>
+      </div>
+
+      <div class="plan-controls">
+        <label><span>出發日期</span><input id="dateInput" type="date"></label>
+        <label><span>開始時間</span><input id="startInput" type="time" value="09:00"></label>
+        <label class="wide"><span>每站之間交通緩衝（分鐘）</span><input id="bufferInput" type="number" min="0" max="240" step="5" value="30"></label>
+      </div>
+      <p class="hint">交通緩衝由你自行估計；本頁不推算即時路況或景點間車程。</p>
+
+      <div class="combo-box">
+        <h3>快速加入建議組合</h3>
+        <p>依原始資料的主題與行政區整理，不代表已驗證的交通順路程度。</p>
+        <div class="combo-actions">
+          <button type="button" data-combo="history">眷村與隧道</button>
+          <button type="button" data-combo="parks">綠意公園</button>
+          <button type="button" data-combo="city">城市街景</button>
+        </div>
+      </div>
+
+      <ol class="itinerary" id="itinerary"></ol>
+      <div class="plan-empty" id="planEmpty">
+        <strong>還沒有加入景點</strong><br>
+        從左側景點卡片點「加入行程」，或使用上方建議組合。
+      </div>
+
+      <div class="summary" id="summary" hidden></div>
+      <div class="export-actions">
+        <button class="btn btn-primary" id="downloadBtn" type="button">下載行程</button>
+        <button class="btn btn-ghost" id="copyBtn" type="button">複製行程</button>
+        <button class="btn btn-ghost wide" id="clearBtn" type="button">清空行程</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </aside>
+  </main>
+
+  <section class="wrap panel notice" aria-labelledby="notice-title">
+    <h2 id="notice-title">出發前的小提醒</h2>
+    <ul>
+      <li>學校門口與校園周邊只在公共空間短暫停留，不進入校園，也不干擾學生與居民。</li>
+      <li>阿姆坪防淤隧道不是自由參觀的一般景點，須預約石門水庫環境教育課程；觀音區荒地未公開精確位置，不要闖入私人土地或未開放區域。</li>
+      <li>開放時間與參觀規定可能調整，出發前請再查看景點卡片內的官方來源。</li>
+    </ul>
+    <p>原始資料：「藝遊桃園」〈桃園影視場景大放異彩！跟著 7 部金鐘獲獎作品來場追劇踩點之旅〉，<a href="https://www.facebook.com/share/p/1DzGt47o53/" target="_blank" rel="noopener noreferrer">查看原始貼文</a>。地址與開放時間另依各景點卡片所列官方或公開來源補查。</p>
+  </section>
+
+  <footer class="wrap">
+    金鐘場景小旅行・跟著得獎作品，重新認識桃園的日常與風景。
+  </footer>
+
+  <a class="mobile-plan-link" href="#planner" id="mobilePlanLink">查看我的行程（0 站）</a>
+
+  <script>
+    var THEMES = ["全部主題","歷史眷村與秘境隧道","綠意公園與特色園區","自然荒地與城市街景"];
+    var WORK_INFO = {
+      "忘了我記得":"劉若英執導，勇奪迷你劇集男主角秦漢等 6 項大獎",
+      "我們六個":"最具人氣戲劇節目獎",
+      "都市開基祖":"莊凱勛主演，戲劇節目男主角獎",
+      "監所男子囚生記":"桃園影視補助作品，楊祐寧奪下戲劇節目男配角獎",
+      "飢餓遊戲":"主持群獲實境節目主持人獎",
+      "乩身":"奪下戲劇類創新獎、視覺特效與聲音設計 3 項大獎",
+      "如果我不曾見過太陽":"蔡喬菲奪下戲劇節目最具潛力新人獎"
+    };
+    var SPOTS = [
+      {
+        id:"xianguang", name:"憲光二村眷村文化園區", theme:"歷史眷村與秘境隧道", districts:["龜山區"], visual:"village",
+        feature:"桃園唯一完整保留的憲兵眷村；紅磚黑瓦與靜謐巷弄，充滿濃厚懷舊氛圍，自帶故事感的時代舞台。",
+        works:["忘了我記得","我們六個"], address:"桃園市龜山區大同路138巷100號", hours:"週二至週日 09:00–18:00；週一公休",
+        stay:90, note:"園區官網只列大同路138巷，桃園市文化局另一頁列138巷100號；導航可搜尋園區名稱。",
+        sources:[["憲光二村園區官網","https://xianguang.tyccc.gov.tw/%e9%97%9c%e6%96%bc%e6%86%b2%e5%85%89/traffic"],["桃園市文化局","https://culture.tycg.gov.tw/artlightingii.htm"]]
+      },
+      {
+        id:"baiji", name:"舊百吉隧道", theme:"歷史眷村與秘境隧道", districts:["大溪區"], visual:"tunnel",
+        feature:"兼具歷史軌跡與工程美學，深邃光影極具戲劇張力，是鏡頭裡很有份量的秘境隧道。",
+        works:["都市開基祖"], address:"桃園市大溪區北橫公路，過慈湖，約台七線5公里處", hours:"全年無休",
+        stay:45, note:"沒有一般門牌地址，建議以地標名稱導航，並留意北橫公路現場路況。",
+        sources:[["原始貼文","https://www.facebook.com/share/p/1DzGt47o53/"]]
+      },
+      {
+        id:"ampin", name:"阿姆坪防淤隧道", theme:"歷史眷村與秘境隧道", districts:["大溪區"], visual:"tunnel",
+        feature:"與舊百吉隧道同屬兼具歷史軌跡與壯闊工程美學的特色隧道群，深邃光影具戲劇張力。",
+        works:["都市開基祖"], address:"桃園市大溪區石門水庫阿姆坪地區（非自由參觀，須預約環境教育課程）", hours:"環境教育課程於每年1–4月、10–12月降雨較少季節辦理，夏季不辦理",
+        stay:120, note:"屬水利工程設施，不是可自由進入的一般景點；石門水庫環境教育課程「和『泥』去旅行」可走讀隧道，並有年齡與體能限制，須先預約。",
+        sources:[["水利署環境教育課程","https://web.wra.gov.tw/eeis/CustomBao2eeLessonInfo.aspx?cs=35&n=8510&sms=12920"],["水利署環境教育資訊","https://web.wra.gov.tw/eeis/cp.aspx?n=8179"]]
+      },
+      {
+        id:"bogonggang", name:"伯公岡公園", theme:"綠意公園與特色園區", districts:["楊梅區"], visual:"park",
+        feature:"客庄小鎮慢活氣息與濃厚人情味的綠意空間；大型曲面遮棚與草地，讓日常場景多了柔和層次。",
+        works:["監所男子囚生記"], address:"桃園市楊梅區豐野里民生街125號", hours:"官方資料未列開放時間",
+        stay:60, note:"位於民生街與富豐北路交叉口一帶。",
+        sources:[["桃園公園資料","https://w3.ncet.com.tw/A2/Ty-airarea/aqca/5/145"],["桃園特色公園","https://playfulpark-taoyuan.tw/playgrounds/34"]]
+      },
+      {
+        id:"fugang", name:"富岡國中", theme:"綠意公園與特色園區", districts:["楊梅區"], visual:"school",
+        feature:"與伯公岡公園共同呈現客庄小鎮的慢活氣息與人情味，是劇中生活感場景的一部分。",
+        works:["監所男子囚生記"], address:"桃園市楊梅區豐野里中正路456號", hours:"學校場域，官方資料未列參觀時間",
+        stay:20, note:"只在校外公共空間停留，不進入校園，也不干擾師生。",
+        sources:[["富岡國中官網","https://www.fkjh.tyc.edu.tw/search.php?keyword=%E5%9C%8B%E6%B0%91%E4%B8%AD%E5%AD%B8"]]
+      },
+      {
+        id:"greenforest", name:"綠杉林公園", theme:"綠意公園與特色園區", districts:["龍潭區"], visual:"park",
+        feature:"開闊草地與高聳林木交織的戶外景致，既是闖關舞台，也出現在戲劇鏡頭中。",
+        works:["飢餓遊戲","都市開基祖"], address:"桃園市龍潭區中正路三林段163巷", hours:"公園本體全年無休、24小時自由進入；遊具建議白天或傍晚使用",
+        stay:60, note:"夜間使用遊具前，請先確認現場照明與安全狀況。",
+        sources:[["桃園公園走走","https://www.taoyuan-parkgo.tw/parks/15"]]
+      },
+      {
+        id:"longtanpark", name:"龍潭運動公園", theme:"綠意公園與特色園區", districts:["龍潭區"], visual:"park",
+        feature:"開闊草地與高聳林木交織，適合把綜藝闖關的活力與戲劇場景的日常感放在同一趟散步裡。",
+        works:["飢餓遊戲","都市開基祖"], address:"桃園市龍潭區大昌路二段74號", hours:"官方資料未列開放時間",
+        stay:60, note:"全國運動場館資訊網另列運動場地址為桃園市龍潭區公園路39號。",
+        sources:[["桃園特色公園","https://playfulpark-taoyuan.tycg.gov.tw/playgrounds/7"],["全國運動場館資訊網","https://iplay.sports.gov.tw/GymInfo/Index/7507"]]
+      },
+      {
+        id:"pingzhenpark", name:"平鎮運動公園", theme:"綠意公園與特色園區", districts:["平鎮區"], visual:"park",
+        feature:"開闊草地與高聳林木交織的戶外景致，在橋下空間裡形成很有辨識度的城市綠洲。",
+        works:["飢餓遊戲","都市開基祖"], address:"桃園市平鎮區高幼路旁（台66快速道路及國道一號橋下，快速路三段一帶）", hours:"遊戲區平日08:00–20:30、假日10:00–20:30；其餘區域24小時開放",
+        stay:60, note:"官方公園頁以「高幼路旁」為地址，沒有門牌。",
+        sources:[["桃園特色公園","https://playfulpark-taoyuan.tycg.gov.tw/playgrounds/4"],["桃園公園走走","https://www.taoyuan-parkgo.tw/parks/5"]]
+      },
+      {
+        id:"aviation", name:"航空城博物館園區", theme:"綠意公園與特色園區", districts:["大園區"], visual:"museum",
+        feature:"融合航空歷史記憶與獨特基地風貌的文化園區，場域寬廣，帶有不同於一般公園的時代感。",
+        works:["飢餓遊戲"], address:"桃園市大園區桃航三路456巷60號", hours:"週三至週日10:00–17:00；週一、二休館；團體導覽採預約制",
+        stay:90, note:"此為航空城博物館園區（05警戒區）資訊。",
+        sources:[["桃園市文化局","https://culture.tycg.gov.tw/News_Photo_Content.aspx?n=11168&s=1584879"]]
+      },
+      {
+        id:"guanyin", name:"觀音區荒地", theme:"自然荒地與城市街景", districts:["觀音區"], visual:"wild",
+        feature:"遼闊蒼茫的原始地景，營造震撼視覺張力，是《乩身》奇幻氛圍的重要舞台。",
+        works:["乩身"], address:"桃園市觀音區（原始資料未公開精確位置）", hours:"未公開",
+        stay:30, note:"桃園市文化局資料只寫「觀音區荒地場景」，沒有公開精確地址。不要自行闖入私人土地或未開放區域。",
+        sources:[["桃園市文化局","https://culture.tycg.gov.tw/News_Content.aspx?n=11103&s=1931268"]]
+      },
+      {
+        id:"dunpin", name:"桃園區敦品中學門口", theme:"自然荒地與城市街景", districts:["桃園區"], visual:"school",
+        feature:"城市日常街景中的校門場景，在都會繁華與純樸街區之間，留下青春故事的入口。",
+        works:["如果我不曾見過太陽"], address:"桃園市桃園區向善街98號", hours:"學校場域，官方資料未列參觀時間",
+        stay:20, note:"敦品中學為矯正學校，只宜在校外公共空間短暫停留，不干擾校園與學生。",
+        sources:[["敦品中學官方資料","https://www.tyr.moj.gov.tw/357715/357752/357760/615260/"]]
+      },
+      {
+        id:"roads", name:"桃園城市與鄉間道路場景", theme:"自然荒地與城市街景", districts:["桃園區","中壢區","平鎮區","蘆竹區","龜山區"], visual:"road",
+        feature:"多元道路風景穿梭都會繁華與純樸街區，記錄劇情推進，也記錄桃園最真實的日常。",
+        works:["監所男子囚生記","都市開基祖","如果我不曾見過太陽"], address:"跨桃園、中壢、平鎮、蘆竹、龜山等多區，沒有單一地址", hours:"依自選路段而定",
+        stay:45, note:"這是主題型場景，不是單一可導航景點；加入行程後，可在備註填寫想去的路段。",
+        sources:[["原始貼文","https://www.facebook.com/share/p/1DzGt47o53/"]]
+      }
+    ];
+
+    var state = {theme:"全部主題", district:"全部行政區", work:"全部作品", search:"", sort:"source"};
+    var itinerary = [];
+    var cardsEl = document.getElementById("cards");
+    var emptyEl = document.getElementById("emptyState");
+    var resultText = document.getElementById("resultText");
+    var itineraryEl = document.getElementById("itinerary");
+    var planEmpty = document.getElementById("planEmpty");
+    var summaryEl = document.getElementById("summary");
+    var statusEl = document.getElementById("status");
+
+    function esc(value){
+      return String(value).replace(/[&<>"']/g,function(ch){
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+      });
+    }
+    function spotById(id){
+      for(var i=0;i<SPOTS.length;i++){ if(SPOTS[i].id===id) return SPOTS[i]; }
+      return null;
+    }
+    function visualSvg(type){
+      var commonStart = '<svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
+      var sky = '<rect width="560" height="220" fill="#b9d6d2"/><circle cx="478" cy="42" r="28" fill="#e9b84f"/>';
+      var hills = '<path d="M0 132 L110 72 L220 130 L340 62 L470 128 L560 82 L560 220 L0 220Z" fill="#7fa58b"/><path d="M0 168 L150 112 L300 170 L440 116 L560 158 L560 220 L0 220Z" fill="#477765"/>';
+      var body = "";
+      if(type==="village"){
+        body = '<g><rect x="92" y="104" width="150" height="76" fill="#f3e4c8"/><path d="M72 108 L167 58 L262 108Z" fill="#8c4a35"/><rect x="118" y="132" width="34" height="48" fill="#6d3b2c"/><rect x="176" y="128" width="42" height="32" fill="#315f57"/><rect x="310" y="122" width="118" height="58" fill="#e8d2ae"/><path d="M292 124 L369 82 L446 124Z" fill="#6d3b2c"/><rect x="348" y="140" width="38" height="40" fill="#315f57"/></g>';
+      }else if(type==="tunnel"){
+        body = '<path d="M120 196 a160 150 0 0 1 320 0Z" fill="#274b43"/><path d="M184 196 a96 96 0 0 1 192 0Z" fill="#10201c"/><path d="M238 196 a42 46 0 0 1 84 0Z" fill="#f6dfae"/><path d="M70 196 H490" stroke="#17332e" stroke-width="10"/>';
+      }else if(type==="school"){
+        body = '<g><rect x="118" y="82" width="324" height="98" fill="#f3e4c8"/><path d="M96 86 L280 34 L464 86Z" fill="#8c4a35"/><rect x="252" y="126" width="56" height="54" fill="#315f57"/><g fill="#7fb3aa"><rect x="146" y="108" width="42" height="30"/><rect x="208" y="108" width="42" height="30"/><rect x="326" y="108" width="42" height="30"/><rect x="388" y="108" width="42" height="30"/></g><path d="M70 196 H490" stroke="#17332e" stroke-width="8"/></g>';
+      }else if(type==="museum"){
+        body = '<g><rect x="92" y="118" width="250" height="62" fill="#e8d2ae"/><path d="M72 122 L217 72 L362 122Z" fill="#315f57"/><rect x="382" y="58" width="28" height="122" fill="#315f57"/><rect x="362" y="44" width="68" height="28" rx="6" fill="#17332e"/><path d="M118 164 q90-58 190-18 l-28 18 q-78-28-132 18Z" fill="#d99a22"/></g>';
+      }else if(type==="wild"){
+        body = '<path d="M0 178 C110 150 190 188 300 164 C410 140 480 176 560 154 L560 220 L0 220Z" fill="#b99b62"/><g stroke="#6d5a32" stroke-width="5" stroke-linecap="round"><path d="M96 184 l-16-42M112 186 l4-48M128 184 l20-38M398 178 l-14-40M416 180 l6-46M434 178 l20-34"/></g>';
+      }else if(type==="road"){
+        body = '<path d="M170 220 L258 104 L322 104 L430 220Z" fill="#17332e"/><path d="M288 196 L292 166 M294 148 L296 126" stroke="#f6dfae" stroke-width="8" stroke-linecap="round"/><g fill="#315f57"><rect x="70" y="104" width="58" height="76"/><rect x="430" y="92" width="66" height="88"/></g><g fill="#f6dfae"><rect x="86" y="122" width="12" height="12"/><rect x="106" y="146" width="12" height="12"/><rect x="448" y="112" width="12" height="12"/><rect x="470" y="140" width="12" height="12"/></g>';
+      }else{
+        body = '<ellipse cx="280" cy="196" rx="250" ry="34" fill="#5d8a68"/><g fill="#1f5c4c"><path d="M118 180 l42-112 42 112Z"/><path d="M190 188 l34-88 34 88Z"/><path d="M350 186 l40-104 40 104Z"/><path d="M424 190 l30-76 30 76Z"/></g><g fill="#6d4a32"><rect x="154" y="176" width="10" height="34"/><rect x="384" y="182" width="10" height="30"/></g><path d="M60 202 C170 182 390 182 500 202" fill="none" stroke="#f6dfae" stroke-width="8" stroke-linecap="round"/>';
+      }
+      return commonStart + sky + hills + body + '</svg>';
+    }
+    function filteredSpots(){
+      var q = state.search.trim().toLowerCase();
+      var list = SPOTS.filter(function(spot){
+        if(state.theme!=="全部主題" && spot.theme!==state.theme) return false;
+        if(state.district!=="全部行政區" && spot.districts.indexOf(state.district)===-1) return false;
+        if(state.work!=="全部作品" && spot.works.indexOf(state.work)===-1) return false;
+        if(q){
+          var hay = [spot.name,spot.theme,spot.districts.join(" "),spot.feature,spot.works.join(" "),spot.address].join(" ").toLowerCase();
+          if(hay.indexOf(q)===-1) return false;
+        }
+        return true;
+      });
+      if(state.sort==="district"){
+        list.sort(function(a,b){return a.districts[0].localeCompare(b.districts[0],"zh-Hant") || a.name.localeCompare(b.name,"zh-Hant");});
+      }else if(state.sort==="name"){
+        list.sort(function(a,b){return a.name.localeCompare(b.name,"zh-Hant");});
+      }
+      return list;
+    }
+    function isInPlan(id){
+      return itinerary.some(function(item){return item.id===id;});
+    }
+    function renderCards(){
+      var list = filteredSpots();
+      resultText.innerHTML = "顯示 <strong>" + list.length + "</strong> / 12 個景點";
+      emptyEl.hidden = list.length !== 0;
+      cardsEl.innerHTML = list.map(function(spot){
+        var added = isInPlan(spot.id);
+        var works = spot.works.map(function(work){
+          return '<button class="work-chip" type="button" data-work-filter="'+esc(work)+'">《'+esc(work)+'》</button>';
+        }).join("");
+        var workDetails = spot.works.map(function(work){
+          return '<li><strong>《'+esc(work)+'》</strong>：'+esc(WORK_INFO[work] || "")+'</li>';
+        }).join("");
+        var sources = spot.sources.map(function(source){
+          return '<a href="'+esc(source[1])+'" target="_blank" rel="noopener noreferrer">'+esc(source[0])+'</a>';
+        }).join("");
+        return '<article class="card">'
+          + '<div class="card-visual">' + visualSvg(spot.visual)
+          + '<span class="district-badge">'+esc(spot.districts.join("・"))+'</span>'
+          + '<span class="theme-badge">'+esc(spot.theme)+'</span></div>'
+          + '<div class="card-body"><h3>'+esc(spot.name)+'</h3>'
+          + '<p class="feature">'+esc(spot.feature)+'</p>'
+          + '<div class="works" aria-label="相關作品">'+works+'</div>'
+          + '<dl class="meta"><div><dt>地址</dt><dd>'+esc(spot.address)+'</dd></div>'
+          + '<div><dt>開放時間</dt><dd>'+esc(spot.hours)+'</dd></div></dl>'
+          + '<div class="detail" id="detail-'+spot.id+'"><p><strong>作品與獎項</strong></p><ul>'+workDetails+'</ul>'
+          + '<p><strong>參觀提醒</strong><br>'+esc(spot.note)+'</p>'
+          + '<p><strong>資料來源</strong></p><div class="source-list">'+sources+'</div></div>'
+          + '<div class="card-actions">'
+          + '<button class="btn btn-ghost" type="button" data-detail="'+spot.id+'" aria-expanded="false">詳細與來源</button>'
+          + '<button class="btn btn-add '+(added?'added':'')+'" type="button" data-add="'+spot.id+'" '+(added?'disabled':'')+'>'+(added?'已加入行程':'加入行程')+'</button>'
+          + '</div></div></article>';
+      }).join("");
+    }
+    function renderThemeTabs(){
+      document.getElementById("themeTabs").innerHTML = THEMES.map(function(theme){
+        return '<button class="chip" type="button" data-theme="'+esc(theme)+'" aria-pressed="'+(state.theme===theme)+'">'+esc(theme)+'</button>';
+      }).join("");
+    }
+    function fillSelect(id, values, current){
+      var el = document.getElementById(id);
+      el.innerHTML = values.map(function(value){
+        return '<option value="'+esc(value)+'"'+(value===current?' selected':'')+'>'+esc(value)+'</option>';
+      }).join("");
+    }
+    function renderWorkGrid(){
+      var works = Object.keys(WORK_INFO);
+      document.getElementById("workGrid").innerHTML = works.map(function(work){
+        var names = SPOTS.filter(function(spot){return spot.works.indexOf(work)!==-1;}).map(function(spot){return spot.name;}).join("、");
+        return '<button class="work-item" type="button" data-work-filter="'+esc(work)+'"><strong>《'+esc(work)+'》</strong><span>'+esc(WORK_INFO[work])+'<br>取景地：'+esc(names)+'</span></button>';
+      }).join("");
+    }
+    function parseTime(value){
+      var parts = String(value || "09:00").split(":");
+      return (parseInt(parts[0],10)||0)*60 + (parseInt(parts[1],10)||0);
+    }
+    function formatTime(minutes){
+      var day = Math.floor(minutes/1440);
+      var m = ((minutes%1440)+1440)%1440;
+      var hh = String(Math.floor(m/60)).padStart(2,"0");
+      var mm = String(m%60).padStart(2,"0");
+      return (day>0 ? "隔日 " : "") + hh + ":" + mm;
+    }
+    function selectedDate(){
+      var value = document.getElementById("dateInput").value;
+      if(!value) return null;
+      var parts = value.split("-");
+      return new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
+    }
+    function dateLabel(){
+      var date = selectedDate();
+      if(!date) return "未設定日期";
+      var weekdays = ["週日","週一","週二","週三","週四","週五","週六"];
+      return date.getFullYear()+"年"+(date.getMonth()+1)+"月"+date.getDate()+"日（"+weekdays[date.getDay()]+"）";
+    }
+    function warningFor(spot, arrival){
+      var date = selectedDate();
+      var day = date ? date.getDay() : null;
+      var mins = ((arrival%1440)+1440)%1440;
+      var warnings = [];
+      if(spot.id==="xianguang"){
+        if(day===1) warnings.push("這天是週一，憲光二村公休，請改日期或調整順序。");
+        else if(mins<540 || mins>=1080) warnings.push("預計抵達時間不在09:00–18:00開放時段內。");
+      }
+      if(spot.id==="aviation"){
+        if(day===1 || day===2) warnings.push("這天航空城博物館園區休館（週一、二休館）。");
+        else if(mins<600 || mins>=1020) warnings.push("預計抵達時間不在10:00–17:00開放時段內。");
+      }
+      if(spot.id==="ampin"){
+        warnings.push("須預約環境教育課程；課程只在每年1–4月、10–12月降雨較少季節辦理。");
+        if(date && [5,6,7,8,9].indexOf(date.getMonth()+1)!==-1) warnings.push("所選月份不在課程辦理季節內。");
+      }
+      if(spot.id==="guanyin") warnings.push("原始資料未公開精確位置，請勿闖入私人土地或未開放區域。");
+      if(spot.id==="fugang" || spot.id==="dunpin") warnings.push("學校場域只在校外公共空間短暫停留。");
+      if(spot.id==="roads") warnings.push("這是主題型場景，請在備註填寫想去的路段。");
+      if(spot.id==="pingzhenpark" && date){
+        var weekend = day===0 || day===6;
+        var open = weekend ? 600 : 480;
+        if(mins<open || mins>=1230) warnings.push("遊戲區在預計抵達時間可能尚未開放或已關閉；其餘區域24小時開放。");
+      }
+      return warnings;
+    }
+    function schedule(){
+      var cursor = parseTime(document.getElementById("startInput").value);
+      var buffer = Math.max(0,parseInt(document.getElementById("bufferInput").value,10)||0);
+      return itinerary.map(function(item,index){
+        var spot = spotById(item.id);
+        var arrival = cursor;
+        var departure = arrival + Math.max(0,parseInt(item.stay,10)||0);
+        cursor = departure + (index<itinerary.length-1 ? buffer : 0);
+        return {item:item,spot:spot,arrival:arrival,departure:departure,warnings:warningFor(spot,arrival)};
+      });
+    }
+    function renderPlanner(){
+      var rows = schedule();
+      document.getElementById("planCount").textContent = itinerary.length + " 站";
+      document.getElementById("mobilePlanLink").textContent = "查看我的行程（" + itinerary.length + " 站）";
+      planEmpty.hidden = itinerary.length !== 0;
+      itineraryEl.innerHTML = rows.map(function(row,index){
+        var warning = row.warnings.length ? '<div class="warning">'+row.warnings.map(esc).join("<br>")+'</div>' : "";
+        return '<li class="stop"><div class="stop-top"><span class="stop-no">'+(index+1)+'</span><div>'
+          + '<div class="stop-time">'+formatTime(row.arrival)+'–'+formatTime(row.departure)+'</div>'
+          + '<h3>'+esc(row.spot.name)+'</h3>'
+          + '<div class="stop-address">'+esc(row.spot.address)+'</div></div></div>'
+          + '<div class="stop-grid"><label><span>停留分鐘</span><input type="number" min="0" max="600" step="5" value="'+esc(row.item.stay)+'" data-stay="'+index+'"></label>'
+          + '<label><span>備註</span><textarea rows="1" placeholder="例如：想拍的場景、集合地點" data-note="'+index+'">'+esc(row.item.note)+'</textarea></label></div>'
+          + warning
+          + '<div class="stop-tools">'
+          + '<button class="tool-btn" type="button" data-move="-1" data-index="'+index+'" '+(index===0?'disabled':'')+'>上移</button>'
+          + '<button class="tool-btn" type="button" data-move="1" data-index="'+index+'" '+(index===rows.length-1?'disabled':'')+'>下移</button>'
+          + '<button class="tool-btn danger" type="button" data-remove="'+index+'">移除</button>'
+          + '</div></li>';
+      }).join("");
+      if(rows.length){
+        var buffer = Math.max(0,parseInt(document.getElementById("bufferInput").value,10)||0);
+        var stayTotal = itinerary.reduce(function(sum,item){return sum+(parseInt(item.stay,10)||0);},0);
+        var bufferTotal = buffer*Math.max(0,itinerary.length-1);
+        summaryEl.hidden = false;
+        summaryEl.innerHTML = '<span>日期：<strong>'+esc(dateLabel())+'</strong></span>'
+          + '<span>預計結束：<strong>'+formatTime(rows[rows.length-1].departure)+'</strong></span>'
+          + '<span>停留合計：<strong>'+stayTotal+' 分鐘</strong>；交通緩衝合計：<strong>'+bufferTotal+' 分鐘</strong></span>';
+      }else{
+        summaryEl.hidden = true;
+        summaryEl.innerHTML = "";
+      }
+      renderCards();
+    }
+    function addSpot(id, silent){
+      if(isInPlan(id)) return false;
+      var spot = spotById(id);
+      itinerary.push({id:id,stay:spot.stay,note:""});
+      if(!silent){
+        statusEl.textContent = "已加入「" + spot.name + "」。";
+        renderPlanner();
+      }
+      return true;
+    }
+    function itineraryText(){
+      var rows = schedule();
+      var lines = ["金鐘場景小旅行","日期：" + dateLabel(),"開始時間：" + document.getElementById("startInput").value,"每站之間交通緩衝：" + document.getElementById("bufferInput").value + " 分鐘",""];
+      if(!rows.length){
+        lines.push("尚未加入景點。");
+      }
+      rows.forEach(function(row,index){
+        lines.push((index+1)+". "+formatTime(row.arrival)+"–"+formatTime(row.departure)+" "+row.spot.name);
+        lines.push("   特色："+row.spot.feature);
+        lines.push("   相關作品："+row.spot.works.map(function(w){return "《"+w+"》";}).join("、"));
+        lines.push("   地址："+row.spot.address);
+        lines.push("   開放時間："+row.spot.hours);
+        lines.push("   停留："+row.item.stay+" 分鐘");
+        if(row.item.note) lines.push("   備註："+row.item.note);
+        row.warnings.forEach(function(warning){lines.push("   提醒："+warning);});
+        row.spot.sources.forEach(function(source){lines.push("   來源（"+source[0]+"）："+source[1]);});
+        lines.push("");
+      });
+      lines.push("原始資料：https://www.facebook.com/share/p/1DzGt47o53/");
+      lines.push("提醒：交通緩衝為自行估計，出發前請再確認開放時間、預約規定與現場狀況。");
+      return lines.join("\n");
+    }
+    function downloadItinerary(){
+      if(!itinerary.length){ statusEl.textContent = "請先加入至少一個景點。"; return; }
+      var blob = new Blob([itineraryText()],{type:"text/plain;charset=utf-8"});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "金鐘場景小旅行-行程.txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},1000);
+      statusEl.textContent = "行程已下載。";
+    }
+    function copyItinerary(){
+      if(!itinerary.length){ statusEl.textContent = "請先加入至少一個景點。"; return; }
+      var text = itineraryText();
+      function done(){ statusEl.textContent = "行程已複製，可以貼給朋友。"; }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand("copy"); done(); }
+        catch(e){ statusEl.textContent = "複製失敗，請改用下載行程。"; }
+        ta.remove();
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      }else{
+        fallback();
+      }
+    }
+    function resetFilters(){
+      state = {theme:"全部主題",district:"全部行政區",work:"全部作品",search:"",sort:"source"};
+      document.getElementById("searchInput").value = "";
+      document.getElementById("districtSelect").value = state.district;
+      document.getElementById("workSelect").value = state.work;
+      document.getElementById("sortSelect").value = state.sort;
+      renderThemeTabs();
+      renderCards();
+    }
+
+    var districts = ["全部行政區"];
+    SPOTS.forEach(function(spot){
+      spot.districts.forEach(function(district){
+        if(districts.indexOf(district)===-1) districts.push(district);
+      });
+    });
+    fillSelect("districtSelect",districts,state.district);
+    fillSelect("workSelect",["全部作品"].concat(Object.keys(WORK_INFO)),state.work);
+    renderThemeTabs();
+    renderWorkGrid();
+
+    var today = new Date();
+    var yyyy = today.getFullYear();
+    var mm = String(today.getMonth()+1).padStart(2,"0");
+    var dd = String(today.getDate()).padStart(2,"0");
+    document.getElementById("dateInput").value = yyyy+"-"+mm+"-"+dd;
+
+    document.getElementById("themeTabs").addEventListener("click",function(event){
+      var btn = event.target.closest("[data-theme]");
+      if(!btn) return;
+      state.theme = btn.getAttribute("data-theme");
+      renderThemeTabs();
+      renderCards();
+    });
+    document.getElementById("searchInput").addEventListener("input",function(event){
+      state.search = event.target.value;
+      renderCards();
+    });
+    document.getElementById("districtSelect").addEventListener("change",function(event){
+      state.district = event.target.value;
+      renderCards();
+    });
+    document.getElementById("workSelect").addEventListener("change",function(event){
+      state.work = event.target.value;
+      renderCards();
+    });
+    document.getElementById("sortSelect").addEventListener("change",function(event){
+      state.sort = event.target.value;
+      renderCards();
+    });
+    document.getElementById("resetFilters").addEventListener("click",resetFilters);
+    document.addEventListener("click",function(event){
+      var workBtn = event.target.closest("[data-work-filter]");
+      if(workBtn){
+        state.work = workBtn.getAttribute("data-work-filter");
+        document.getElementById("workSelect").value = state.work;
+        renderCards();
+        document.getElementById("spots").scrollIntoView({behavior:"smooth",block:"start"});
+        return;
+      }
+      var detailBtn = event.target.closest("[data-detail]");
+      if(detailBtn){
+        var detail = document.getElementById("detail-"+detailBtn.getAttribute("data-detail"));
+        var open = detail.classList.toggle("open");
+        detailBtn.setAttribute("aria-expanded",String(open));
+        detailBtn.textContent = open ? "收起詳細" : "詳細與來源";
+        return;
+      }
+      var addBtn = event.target.closest("[data-add]");
+      if(addBtn){
+        addSpot(addBtn.getAttribute("data-add"),false);
+        return;
+      }
+      var comboBtn = event.target.closest("[data-combo]");
+      if(comboBtn){
+        var combos = {
+          history:["xianguang","baiji"],
+          parks:["bogonggang","greenforest","longtanpark"],
+          city:["dunpin","roads"]
+        };
+        var added = 0;
+        combos[comboBtn.getAttribute("data-combo")].forEach(function(id){
+          if(addSpot(id,true)) added++;
+        });
+        statusEl.textContent = added ? "已加入建議組合的 " + added + " 個景點。" : "建議組合的景點都已在行程中。";
+        renderPlanner();
+        return;
+      }
+      var moveBtn = event.target.closest("[data-move]");
+      if(moveBtn){
+        var index = Number(moveBtn.getAttribute("data-index"));
+        var target = index + Number(moveBtn.getAttribute("data-move"));
+        if(target>=0 && target<itinerary.length){
+          var temp = itinerary[index];
+          itinerary[index] = itinerary[target];
+          itinerary[target] = temp;
+          renderPlanner();
+        }
+        return;
+      }
+      var removeBtn = event.target.closest("[data-remove]");
+      if(removeBtn){
+        var removed = itinerary.splice(Number(removeBtn.getAttribute("data-remove")),1)[0];
+        statusEl.textContent = "已移除「" + spotById(removed.id).name + "」。";
+        renderPlanner();
+      }
+    });
+    itineraryEl.addEventListener("input",function(event){
+      if(event.target.matches("[data-stay]")){
+        itinerary[Number(event.target.getAttribute("data-stay"))].stay = Math.max(0,parseInt(event.target.value,10)||0);
+        renderPlanner();
+        var input = itineraryEl.querySelector('[data-stay="'+event.target.getAttribute("data-stay")+'"]');
+        if(input){ input.focus(); input.setSelectionRange(input.value.length,input.value.length); }
+      }
+      if(event.target.matches("[data-note]")){
+        itinerary[Number(event.target.getAttribute("data-note"))].note = event.target.value;
+      }
+    });
+    ["dateInput","startInput","bufferInput"].forEach(function(id){
+      document.getElementById(id).addEventListener("input",renderPlanner);
+      document.getElementById(id).addEventListener("change",renderPlanner);
+    });
+    document.getElementById("downloadBtn").addEventListener("click",downloadItinerary);
+    document.getElementById("copyBtn").addEventListener("click",copyItinerary);
+    document.getElementById("clearBtn").addEventListener("click",function(){
+      if(!itinerary.length){ statusEl.textContent = "行程目前是空的。"; return; }
+      itinerary = [];
+      statusEl.textContent = "行程已清空。";
+      renderPlanner();
+    });
+
+    renderPlanner();
+  </script>
+</body>
+</html>
